@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 33% 97%;
+    --foreground: 160 11% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 11% 12%;
+    --primary: 10 61% 49%;
+    --primary-foreground: 36 33% 98%;
+    --secondary: 35 24% 91%;
+    --secondary-foreground: 160 11% 15%;
+    --muted: 35 20% 93%;
+    --muted-foreground: 160 6% 38%;
+    --accent: 35 26% 89%;
+    --accent-foreground: 160 11% 15%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 153 41% 30%;
+    --success-foreground: 0 0% 98%;
+    --warning: 32 91% 37%;
+    --warning-foreground: 0 0% 98%;
+    --border: 34 18% 85%;
+    --input: 34 18% 82%;
+    --ring: 10 61% 49%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 24 10% 8%;
+    --foreground: 36 24% 94%;
+    --card: 24 10% 12%;
+    --card-foreground: 36 24% 94%;
+    --primary: 11 72% 56%;
+    --primary-foreground: 24 10% 8%;
+    --secondary: 24 9% 18%;
+    --secondary-foreground: 36 24% 94%;
+    --muted: 24 8% 17%;
+    --muted-foreground: 35 12% 68%;
+    --accent: 24 10% 20%;
+    --accent-foreground: 36 24% 94%;
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 152 46% 42%;
+    --success-foreground: 24 10% 8%;
+    --warning: 36 90% 52%;
+    --warning-foreground: 24 10% 8%;
+    --border: 24 8% 22%;
+    --input: 24 8% 24%;
+    --ring: 11 72% 56%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg;
+}
